@@ -3,7 +3,7 @@ from tkinter.filedialog import askopenfilename, askdirectory
 from tkinter import messagebox
 
 from commandGit import GitCommandRunner
-
+from frameRepo import FrameRepoTemplate
 
 class Interface(tk.Tk):
     def __init__(self):
@@ -12,23 +12,18 @@ class Interface(tk.Tk):
         self.dico_repo = {}
 
         self.title("Interface Example")
-        self.geometry("300x200")
-        self.create_widgets()
+        self.geometry("1000x500")
         self.create_menubar()
 
+        self.refresh_frame()
 
 
 
-    def create_widgets(self):
-        self.label = tk.Label(self, text="Hello, World!")
-        self.label.pack(pady=20)
+    def refresh_frame(self):
 
-        self.quit_button = tk.Button(self, text="Quit", command=self.quit)
-        self.quit_button.pack(pady=10)
+        frame = FrameRepoTemplate(self)
+        frame.pack_perso()
 
-
-    def refresh_label(self):
-        self.label.config(text=self.dico_repo)
 
 
     def create_menubar(self):
@@ -42,7 +37,7 @@ class Interface(tk.Tk):
         self.file_menu.add_separator()
         self.file_menu.add_command(label="Exit", command=self.quit)
 
-
+        
 
     def init_repository(self, path):
         number = len(self.dico_repo) + 1
@@ -56,8 +51,7 @@ class Interface(tk.Tk):
                 messagebox.showinfo("Success", "Git repository initialized successfully.")
         else:
             self.dico_repo[number] = new_rep
-            messagebox.showinfo("Success", "Git repository already exists.")
-        self.refresh_label()
+        self.refresh_frame()
 
 
 

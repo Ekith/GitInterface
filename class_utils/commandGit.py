@@ -107,3 +107,13 @@ class GitCommandRunner:
         command = f"git checkout {branch}"
         self.run_shell(command)
     
+    
+    def diff(self, commit1=None, commit2=None):
+        """Affiche les différences entre deux commits."""
+        if commit1 and commit2:
+            command = f"git diff {commit1} {commit2}"
+        elif commit1:
+            command = f"git diff {commit1}"
+        else:
+            command = "git diff"
+        return self.run_shell(command)
