@@ -3,7 +3,7 @@ from tkinter.filedialog import askopenfilename, askdirectory
 from tkinter import messagebox
 
 from commandGit import GitCommandRunner
-from frameRepo import FrameRepoTemplate
+from class_utils.frameRepo.frameRepoTemplate import FrameRepoTemplate
 
 class Interface(tk.Tk):
     def __init__(self):

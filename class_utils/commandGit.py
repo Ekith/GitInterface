@@ -117,3 +117,19 @@ class GitCommandRunner:
         else:
             command = "git diff"
         return self.run_shell(command)
+    
+    def unstaged_files(self):
+        """Affiche les fichiers non suivis."""
+        command = "git ls-files --others --exclude-standard"
+        return self.run_shell(command)
+    
+    def staged_files(self):
+        """Affiche les fichiers suivis mais non commités."""
+        command = "git diff --cached --name-only"
+        return self.run_shell(command)
+    
+    def modified_files(self):
+        """Affiche les fichiers modifiés."""
+        command = "git diff --name-only"
+        return self.run_shell(command)
+    
