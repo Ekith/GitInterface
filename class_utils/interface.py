@@ -15,7 +15,7 @@ class Interface(tk.Tk):
         self.dico_repo = {}
 
         self.title("Interface Example")
-        self.geometry("1000x500")
+        self.geometry("1000x700")
         self.create_menubar()
 
 

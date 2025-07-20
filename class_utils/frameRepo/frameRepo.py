@@ -25,6 +25,10 @@ class FrameRepo(FrameRepoTemplate):
         
         
     def configure_right_panel(self):
+        self.configure_list_box()
+        self.configure_commit_button()
+        
+    def configure_list_box(self):  
         sf = self.commandGit.staged_files()
         uf = self.commandGit.unstaged_files() + "\n" + self.commandGit.untracked_files()
         
@@ -65,3 +69,15 @@ class FrameRepo(FrameRepoTemplate):
 
         else:
             pass
+        
+    def configure_commit_button(self):
+        self.buttonCommit.config(command=self.buttonCommitClicked)
+
+
+    def buttonCommitClicked(self):
+        message = self.entryCommitMessage.get()
+                
+        if message != "":
+            self.commandGit.commit(message)
+        
+        self.config_widget()

@@ -11,13 +11,14 @@ class FrameRepoTemplate(tk.Frame):
     def __init__(self, parent):
         super().__init__(parent)
 
-        self.buttonCommit : tk.Button = None
         self.buttonPush : tk.Button = None
         self.buttonPull : tk.Button = None
+        
         self.buttonStatus : tk.Button = None
         
         self.listboxStaged : tk.Listbox = None
         self.listboxUnstaged : tk.Listbox = None
+        self.buttonCommit : tk.Button = None
         
         
         self.init_ui()
