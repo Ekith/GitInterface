@@ -69,7 +69,7 @@ class GitCommandRunner:
         command = "git status"
         return self.run_shell(command)
     
-    def add(self, files="*"):
+    def add(self, files="."):
         """Ajoute des fichiers au dépôt Git."""
         command = f"git add {files}"
         self.run_shell(command)
@@ -117,8 +117,8 @@ class GitCommandRunner:
         else:
             command = "git diff"
         return self.run_shell(command)
-    
-    def unstaged_files(self):
+
+    def untracked_files(self):
         """Affiche les fichiers non suivis."""
         command = "git ls-files --others --exclude-standard"
         return self.run_shell(command)
@@ -127,9 +127,13 @@ class GitCommandRunner:
         """Affiche les fichiers suivis mais non commités."""
         command = "git diff --cached --name-only"
         return self.run_shell(command)
-    
-    def modified_files(self):
+
+    def unstaged_files(self):
         """Affiche les fichiers modifiés."""
         command = "git diff --name-only"
         return self.run_shell(command)
+    
+    def restore_add_files(self, files="."):
+        command = f"git restore --staged {files}"
+        self.run_shell(command)
     

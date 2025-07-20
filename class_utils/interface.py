@@ -1,27 +1,29 @@
 import tkinter as tk
 from tkinter.filedialog import askopenfilename, askdirectory
 from tkinter import messagebox
+import os
 
 from commandGit import GitCommandRunner
-from class_utils.frameRepo.frameRepoTemplate import FrameRepoTemplate
+from frameRepo.frameRepo import FrameRepo
+
 
 class Interface(tk.Tk):
     def __init__(self):
         super().__init__()
-
+        
+        
         self.dico_repo = {}
 
         self.title("Interface Example")
         self.geometry("1000x500")
         self.create_menubar()
 
-        self.refresh_frame()
 
 
 
     def refresh_frame(self):
-
-        frame = FrameRepoTemplate(self)
+        print(self.dico_repo)
+        frame = FrameRepo(self, self.dico_repo["TestGit"])
         frame.pack_perso()
 
 
@@ -47,10 +49,10 @@ class Interface(tk.Tk):
             answer = messagebox.askyesno("Initialize Repository", "Do you want to initialize a new Git repository?")
             if answer:
                 new_rep.init()
-                self.dico_repo[number] = new_rep
+                self.dico_repo[os.path.basename(path)] = new_rep
                 messagebox.showinfo("Success", "Git repository initialized successfully.")
         else:
-            self.dico_repo[number] = new_rep
+            self.dico_repo[os.path.basename(path)] = new_rep
         self.refresh_frame()
 
 
