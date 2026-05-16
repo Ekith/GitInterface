@@ -1,6 +1,5 @@
 import tkinter as tk
-
-
+from tkinter import ttk
 
 
 
@@ -14,7 +13,7 @@ class FrameRepoTemplate(tk.Frame):
         self.buttonPush : tk.Button = None
         self.buttonPull : tk.Button = None
         
-        self.buttonStatus : tk.Button = None
+        self.treeView : ttk.Treeview = None
         
         self.listboxStaged : tk.Listbox = None
         self.listboxUnstaged : tk.Listbox = None
@@ -51,12 +50,11 @@ class FrameRepoTemplate(tk.Frame):
     def leftBar(self):
         self.frameLeftBar = tk.Frame(self)
         
-        self.buttonBranch = tk.Button(self.frameLeftBar, text="Branch")
-        self.buttonBranch.pack(side='top')
 
-        self.buttonRemote = tk.Button(self.frameLeftBar, text="Remote")
-        self.buttonRemote.pack(side='top')
-
+        self.treeView = ttk.Treeview(self.frameLeftBar, columns=("Branch"), show='headings')
+        self.treeView.heading("Branch", text="Branch")
+        self.treeView.pack(side='top', fill='both', expand=True)
+    
         self.frameLeftBar.configure(bg='lightgreen', borderwidth=2, relief='raised')
         self.frameLeftBar.pack(side='left', anchor='nw', fill='y', expand=False)
 

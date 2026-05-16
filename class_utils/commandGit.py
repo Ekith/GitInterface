@@ -137,3 +137,7 @@ class GitCommandRunner:
         command = f"git restore --staged {files}"
         self.run_shell(command)
     
+    def remote(self):
+        """Affiche les dépôts distants."""
+        command = "git remote -v"
+        return self.run_shell(command)

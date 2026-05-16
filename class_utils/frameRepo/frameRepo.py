@@ -5,6 +5,7 @@ import tkinter as tk
 
 
 
+
 class FrameRepo(FrameRepoTemplate):
     
     
@@ -20,9 +21,12 @@ class FrameRepo(FrameRepoTemplate):
     def config_widget(self):
         
         self.configure_right_panel()
+        self.configure_left_panel()
         
         
-        
+# Configuration for the right panel of the FrameRepo
+# This includes the list boxes for staged and unstaged files, and the commit button.
+# It updates the list boxes with the current state of the repository and binds actions to user interactions   
         
     def configure_right_panel(self):
         self.configure_list_box()
@@ -38,7 +42,6 @@ class FrameRepo(FrameRepoTemplate):
         self.listboxStaged.delete(0, tk.END)
         self.listboxUnstaged.delete(0, tk.END)
 
-        print(sf, uf)
         for file in sf:
             if file != '':
                 self.listboxStaged.insert(tk.END, file)
@@ -73,7 +76,6 @@ class FrameRepo(FrameRepoTemplate):
     def configure_commit_button(self):
         self.buttonCommit.config(command=self.buttonCommitClicked)
 
-
     def buttonCommitClicked(self):
         message = self.entryCommitMessage.get()
                 
@@ -81,3 +83,25 @@ class FrameRepo(FrameRepoTemplate):
             self.commandGit.commit(message)
         
         self.config_widget()
+        
+
+# Configuration for the left panel of the FrameRepo
+# This includes the branch and remote buttons, which are currently placeholders for future functionality.       
+
+    def configure_left_panel(self):
+
+        print(self.treeView.get_children())
+        for child in self.treeView.get_children():
+            self.treeView.delete(child)
+
+        id_parent = self.treeView.insert("", "end", text="Branches", values=("Branches"))
+        branch = self.commandGit.branch()
+        for b in branch.split("\n"):
+            if b != "":
+                self.treeView.insert(id_parent, "end", text=b, values=("|_" + b,))
+
+        id_parent2 = self.treeView.insert("", "end", text="Remotes", values=("Remotes"))
+        remote = self.commandGit.remote()
+        for r in remote.split("\n"):
+            if r != "":
+                self.treeView.insert(id_parent2, "end", text=r, values=(r,))
